@@ -52,17 +52,14 @@ function App() {
         {status === 'success' && (
           <>
             <section className="results" aria-label="Resultados">
-              {pageItems.map((c) => {
-                const code = c.cca3 || c.cca2 || c.name?.common;
-                return (
-                  <CountryCard
-                    key={code}
-                    country={c}
-                    isFavorite={isFavorite(code)}
-                    onToggleFavorite={() => toggleFavorite(code)}
-                  />
-                );
-              })}
+              {pageItems.map((c) => (
+                <CountryCard
+                  key={c.id}
+                  country={c}
+                  isFavorite={isFavorite(c.id)}
+                  onToggleFavorite={() => toggleFavorite(c.id)}
+                />
+              ))}
             </section>
 
             <Pagination

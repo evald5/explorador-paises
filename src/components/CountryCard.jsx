@@ -5,27 +5,12 @@ const FALLBACK_FLAG =
   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="56"><rect width="80" height="56" fill="%23e2e8f0"/><text x="50%" y="50%" text-anchor="middle" dy=".3em" font-size="12" fill="%2394a3b8">—</text></svg>';
 
 export function CountryCard({ country, isFavorite, onToggleFavorite }) {
-  const nome = formatText(country.name?.common ?? country.name);
-  const oficial = formatText(country.name?.official ?? country.officialName ?? country.name);
-  const capitalRaw = country.capital ?? country.capitalName;
-  const capital = Array.isArray(capitalRaw)
-    ? formatText(capitalRaw[0])
-    : formatText(capitalRaw);
+  const nome = formatText(country.name);
+  const capital = formatText(country.capital);
   const regiao = formatText(country.region);
   const populacao = formatNumber(country.population);
   const area = formatNumber(country.area);
-
-  const bandeira =
-    country.flags?.png ||
-    country.flags?.svg ||
-    (typeof country.flags === 'string' ? country.flags : null) ||
-    country.flag ||
-    country.flagUrl ||
-    country.flag_url ||
-    country.image ||
-    country.flagPng ||
-    country.flagSvg ||
-    FALLBACK_FLAG;
+  const bandeira = country.flagUrl || FALLBACK_FLAG;
 
   return (
     <article className="country-card">
@@ -49,8 +34,6 @@ export function CountryCard({ country, isFavorite, onToggleFavorite }) {
             countryName={nome}
           />
         </header>
-
-        <p className="official">{oficial}</p>
 
         <dl className="meta">
           <div>
